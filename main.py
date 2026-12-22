@@ -1,6 +1,6 @@
 ﻿#!/usr/bin/env python3
 """
-Advanced-xss — unified XSS testing framework.
+XSS Combined Tool — unified XSS testing framework.
 Integrates: xsser, XSStrike, kxss, Arjun, ParamSpider, xsshunter-express,
 DOM Invader, dalfox, PortSwigger XSS Cheat Sheet.
 
@@ -47,7 +47,7 @@ BANNER = fr"""
  | |_) | || (_| | (__|   <\__ \____) | (_| (_| | | | | |  |   < 
  |____/ \__\__,_|\___|_|\_\___/|_____/ \___\__,_|_| |_|_|  |_\_\
 {Style.RESET_ALL}
-{Fore.YELLOW}  Advanced-xss — Unified XSS Testing Framework{Style.RESET_ALL}
+{Fore.YELLOW}  Unified XSS Testing Framework{Style.RESET_ALL}
   Integrates: xsser + XSStrike + kxss + Arjun + ParamSpider +
   xsshunter-express + DOM Invader + dalfox + PortSwigger Cheat Sheet
 
@@ -80,6 +80,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--timeout", type=int, default=10, help="Request timeout in seconds (default: 10)")
     p.add_argument("--threads", type=int, default=10, help="Concurrent threads (default: 10)")
 
+    p.add_argument("--all", action="store_true", help="Run everything: crawl + scan + dom + oob")
     p.add_argument("--crawl", action="store_true", help="Run parameter discovery (Arjun + ParamSpider)")
     p.add_argument("--scan", action="store_true", help="Run reflected/stored XSS scanner")
     p.add_argument("--dom", action="store_true", help="Run DOM XSS scanner (DOM Invader style)")
@@ -171,6 +172,13 @@ def main() -> None:
     )
 
     all_findings: List[Dict[str, Any]] = []
+
+    # Apply --all shortcut
+    if args.all:
+        args.crawl = True
+        args.scan = True
+        args.dom = True
+        args.oob = True
 
     # 1. Parameter discovery (Arjun + ParamSpider + kxss form/crawl)
     params: List[Dict[str, Any]] = []
