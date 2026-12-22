@@ -14,9 +14,7 @@ A unified XSS testing framework that combines the features of:
 | **dalfox** (hahwul/dalfox) | Reflected/DOM/static analysis, context-based payload selection |
 | **PortSwigger XSS Cheat Sheet** | Context-categorized payloads (HTML, attribute, JS, CSS, URL, SVG, polyglot, bypass, OOB) |
 
-## WAF Bypass & XSS Payloads — কি রয়েছে?
-
-হ্যাঁ, টুলটি Errichtung হয়েছে WAF bypass ও XSS পেলোডসহ:
+## WAF Bypass & XSS Payloads —
 
 **WAF Bypass Payloads (`payloads/cheatsheet.py` → `BYPASS_PAYLOADS`):**
 - Case variation: `<ScrIpt>alert(1)</ScrIpt>`
