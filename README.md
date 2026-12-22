@@ -14,25 +14,66 @@ A unified XSS testing framework that combines the features of:
 | **dalfox** (hahwul/dalfox) | Reflected/DOM/static analysis, context-based payload selection |
 | **PortSwigger XSS Cheat Sheet** | Context-categorized payloads (HTML, attribute, JS, CSS, URL, SVG, polyglot, bypass, OOB) |
 
-## 📦 One-Click Install
+## 📦 Installation
 
-On **Windows**, simply double-click:
+### One-Click Install (Windows)
+Double-click:
 
 ```bash
 install.bat
 ```
 
-This will:
-1. Check if Python is installed
-2. Install all required packages from `requirements.txt`
+This checks Python and installs all required packages from `requirements.txt`.
 
-**Manual install:**
-```bash
+### Manual Install
+
+**Windows:**
+```powershell
 cd "C:\Users\sunji\opencode\xss-combined-tool"
 python -m pip install -r requirements.txt
 ```
 
+**Kali Linux / Linux:**
+```bash
+cd /path/to/xss-combined-tool
+sudo apt update
+sudo apt install python3 python3-pip -y
+python3 -m pip install -r requirements.txt
+```
+
 Requires: `requests`, `beautifulsoup4`, `lxml`, `colorama`, `tqdm`, `python-dateutil`
+
+---
+
+## 🐧 Kali Linux Default Paths
+
+If you install this tool on Kali Linux, use these standard locations:
+
+| Location | Purpose |
+|---|---|
+| `/opt/advanced-xss/` | Main tool directory (recommended) |
+| `/usr/share/advanced-xss/` | Shared data & payloads |
+| `/usr/bin/advanced-xss` | Symlink to `main.py` for global CLI access |
+| `/etc/advanced-xss/` | Configuration files (optional) |
+
+### Example Kali setup:
+
+```bash
+# Move tool to /opt
+sudo mkdir -p /opt/advanced-xss
+sudo cp -r * /opt/advanced-xss/
+
+# Create global command
+sudo ln -s /opt/advanced-xss/main.py /usr/bin/advanced-xss
+sudo chmod +x /opt/advanced-xss/main.py
+
+# Install dependencies
+cd /opt/advanced-xss
+sudo python3 -m pip install -r requirements.txt
+
+# Now run from anywhere
+advanced-xss -u "https://target.com/page?id=1" --all
+```
 
 ---
 
