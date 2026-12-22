@@ -29,7 +29,7 @@ This checks Python and installs all required packages from `requirements.txt`.
 
 **Windows:**
 ```powershell
-cd "C:\Users\sunji\opencode\xss-combined-tool"
+cd "C:\Users\xss-combined-tool"
 python -m pip install -r requirements.txt
 ```
 
